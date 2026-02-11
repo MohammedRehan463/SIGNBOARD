@@ -1,0 +1,16 @@
+# Robots.txt for YourBrand Advertising
+User-agent: *
+Allow: /
+Allow: /assets/images/
+Disallow: /.htaccess
+Disallow: /.env
+Disallow: /private/
+Disallow: */admin/*
+Disallow: */wp-admin/*
+Disallow: */wp-login.php
+
+# Crawl delay (milliseconds)
+Crawl-delay: 1
+
+# Sitemaps (if you have one)
+# Sitemap: https://youblogs.com/sitemap.xml

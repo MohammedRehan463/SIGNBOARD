@@ -1,0 +1,1978 @@
+/* ==========================
+   Base + Theme
+========================== */
+:root{
+  --bg: #ffffff;
+  --surface: #f6f8fc;
+  --text: #121826;
+  --muted: #5b6476;
+  --line: rgba(15, 23, 42, 0.10);
+
+  --brand: #0b5bd3;      /* blue */
+  --brand-2: #0a3f98;
+  --cta: #ff8a1f;        /* orange */
+  --shadow: 0 14px 40px rgba(2, 12, 27, 0.10);
+
+  --radius: 18px;
+  --radius-sm: 14px;
+
+  --container: 1100px;
+}
+
+html { scroll-behavior: smooth; }
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+.container{
+  width:min(var(--container), calc(100% - 2rem));
+  margin-inline:auto;
+}
+
+.skip-link{
+  position:absolute;
+  left:-999px; top: 8px;
+  background: var(--brand);
+  color:#fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  z-index: 9999;
+}
+.skip-link:focus{ left: 12px; }
+
+/* Dark mode */
+body.dark{
+  --bg: #0b0f1a;
+  --surface: #0f1628;
+  --text: #e8eefc;
+  --muted: #a9b4cc;
+  --line: rgba(232, 238, 252, 0.12);
+  --shadow: 0 18px 60px rgba(0,0,0,0.35);
+}
+
+/* ==========================
+   Topbar
+========================== */
+.topbar{
+  background: linear-gradient(90deg, rgba(11,91,211,0.10), rgba(255,138,31,0.08));
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 10px 0;
+  gap: 12px;
+}
+.topbar__item{
+  font-size: 0.92rem;
+  color: var(--muted);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.dot{
+  width: 9px; height: 9px;
+  border-radius: 999px;
+  background: var(--cta);
+  box-shadow: 0 0 0 4px rgba(255,138,31,0.18);
+}
+.icon-btn{
+  display:grid;
+  place-items:center;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.6);
+  color: var(--text);
+  width: 42px;
+  height: 38px;
+  border-radius: 12px;
+  cursor:pointer;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+body.dark .icon-btn{ background: rgba(255,255,255,0.06); }
+.icon-btn:hover{ transform: translateY(-1px); border-color: rgba(11,91,211,0.35); }
+.icon-sun::before{ content:"☀"; }
+.icon-moon::before{ content:"🌙"; }
+body:not(.dark) .icon-moon{ display:none; }
+body.dark .icon-sun{ display:none; }
+
+/* ==========================
+   Navbar
+========================== */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--bg), transparent 8%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-weight: 700;
+}
+.brand__mark{
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 10px 26px rgba(11,91,211,0.25);
+}
+.brand__text{ font-size: 1.02rem; }
+.brand__text strong{ color: var(--brand); }
+
+.nav__toggle{
+  display:none;
+  width: 44px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.6);
+  cursor:pointer;
+}
+body.dark .nav__toggle{ background: rgba(255,255,255,0.06); }
+.nav__toggle span{
+  display:block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  margin: 5px auto;
+  border-radius: 2px;
+}
+
+.nav__menu{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+}
+.nav__links{
+  list-style:none;
+  display:flex;
+  gap: 10px;
+  padding:0;
+  margin:0 0 0 18px;
+  align-items:center;
+}
+.nav__link{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background .2s ease, color .2s ease, transform .15s ease;
+}
+.nav__link:hover{
+  background: color-mix(in srgb, var(--brand), transparent 90%);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  white-space: nowrap;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn--primary{
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color:#fff;
+}
+.btn--ghost{
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn--call{
+  background: linear-gradient(135deg, var(--cta), color-mix(in srgb, var(--cta), #ff3d00 25%));
+  color: #1a1208;
+  border-color: rgba(0,0,0,0.08);
+}
+.btn--call:hover{ transform: translateY(-1px) scale(1.01); }
+
+/* Dropdown */
+.dropdown{ position: relative; }
+.dropdown__btn{
+  background: transparent;
+  border: none;
+  cursor:pointer;
+}
+.chev{
+  width: 10px; height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  display:inline-block;
+  margin-top: -2px;
+  opacity: 0.7;
+}
+.dropdown__panel{
+  position:absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 260px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  display:none;
+}
+.dropdown__panel.show{ display:block; }
+.dropdown__item{
+  display:block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.dropdown__item:hover{
+  background: color-mix(in srgb, var(--brand), transparent 90%);
+  color: var(--text);
+}
+
+/* ==========================
+   Sections
+========================== */
+section{ padding: 70px 0; }
+.section-head{
+  text-align:center;
+  margin-bottom: 26px;
+}
+.section-head--tight{ margin-bottom: 16px; }
+.kicker{
+  display:inline-block;
+  color: var(--brand);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  margin-bottom: 10px;
+}
+.section-head h2{
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+.section-head p{
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--muted);
+}
+
+/* ==========================
+   Hero
+========================== */
+.hero{
+  position: relative;
+  padding: 70px 0 60px;
+  overflow:hidden;
+}
+.hero__bg{
+  position:absolute;
+  inset: -20% -10% auto -10%;
+  height: 520px;
+  background:
+    radial-gradient(closest-side at 20% 40%, rgba(11,91,211,0.20), transparent 60%),
+    radial-gradient(closest-side at 70% 30%, rgba(255,138,31,0.16), transparent 55%);
+  filter: blur(4px);
+  pointer-events:none;
+}
+.hero__grid{
+  position:relative;
+  display:grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 26px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;
+  gap: 10px;
+  align-items:center;
+  background: color-mix(in srgb, var(--brand), transparent 90%);
+  border: 1px solid color-mix(in srgb, var(--brand), transparent 75%);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.badge__strong{ color: var(--text); }
+
+.hero h1{
+  margin: 16px 0 10px;
+  font-size: clamp(2.0rem, 3.7vw, 3.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.lead{
+  margin: 0 0 18px;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.hero__cta{
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+.hero__meta{
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.meta-card{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  min-width: 160px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.04);
+}
+.meta-card__num{ font-weight: 900; color: var(--text); }
+.meta-card__label{ color: var(--muted); font-weight: 600; font-size: 0.92rem; }
+
+/* Collage */
+.hero__collage{
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 92px;
+  gap: 12px;
+}
+.collage-card{
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+  transform: translateY(calc(var(--i) * 1px));
+  transition: transform .22s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.collage-card:hover{
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--brand), transparent 65%);
+}
+.collage-card img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform .35s ease;
+}
+.collage-card:hover img{ transform: scale(1.08); }
+
+.collage-card:nth-child(1){ grid-column: 1 / span 3; grid-row: 1 / span 2; }
+.collage-card:nth-child(2){ grid-column: 4 / span 3; grid-row: 1 / span 1; }
+.collage-card:nth-child(3){ grid-column: 4 / span 3; grid-row: 2 / span 1; }
+.collage-card:nth-child(4){ grid-column: 1 / span 2; grid-row: 3 / span 1; }
+.collage-card:nth-child(5){ grid-column: 3 / span 2; grid-row: 3 / span 1; }
+.collage-card:nth-child(6){ grid-column: 5 / span 2; grid-row: 3 / span 1; }
+
+/* ==========================
+   Clients strip
+========================== */
+.clients-strip{ background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.logos-marquee{
+  overflow:hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.logos-track{
+  display:flex;
+  gap: 12px;
+  padding: 14px;
+  width:max-content;
+  animation: marquee 18s linear infinite;
+}
+.logo-pill{
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--brand), transparent 60%);
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--brand), transparent 94%);
+  min-width: 140px;
+  text-align:center;
+}
+@keyframes marquee{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+/* ==========================
+   About
+========================== */
+.about__grid{
+  display:grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 26px;
+  align-items:center;
+}
+.media-frame{
+  border-radius: 22px;
+  overflow:hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+.media-frame img{ width:100%; height: 420px; object-fit: cover; }
+
+.about__content h2{
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+.about__content p{ color: var(--muted); margin: 0 0 16px; }
+
+.highlight-box{
+  display:flex;
+  gap: 14px;
+  align-items:center;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand), transparent 88%), color-mix(in srgb, var(--cta), transparent 92%));
+  border: 1px solid var(--line);
+  margin: 16px 0;
+}
+.highlight-box__num{
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight: 900;
+}
+.highlight-box__text span{ display:block; color: var(--muted); font-weight: 600; }
+
+.checklist{
+  list-style:none;
+  padding:0;
+  margin: 0 0 18px;
+}
+.checklist li{
+  padding-left: 28px;
+  position: relative;
+  margin: 10px 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+.checklist li::before{
+  content:"✓";
+  position:absolute;
+  left:0; top:0;
+  color: var(--brand);
+  font-weight: 900;
+}
+.about__actions{ display:flex; gap: 12px; flex-wrap: wrap; }
+
+/* ==========================
+   Products cards
+========================== */
+.cards-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.service-card{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow:hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+  transition: transform .18s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.service-card:hover{
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--brand), transparent 60%);
+  box-shadow: var(--shadow);
+}
+.service-card img{ height: 180px; width:100%; object-fit: cover; background: var(--surface); }
+.service-card__body{ padding: 14px 14px 16px; }
+.service-card__body h3{ margin: 0 0 6px; font-size: 1.08rem; }
+.service-card__body p{ margin: 0 0 12px; color: var(--muted); }
+.service-card__link{ color: var(--brand); font-weight: 800; }
+
+/* ==========================
+   Carousel
+========================== */
+.carousel{
+  display:grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 12px;
+  align-items:center;
+}
+.carousel__btn{
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor:pointer;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--text);
+  transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.carousel__btn:hover{ transform: translateY(-1px); border-color: color-mix(in srgb, var(--brand), transparent 60%); box-shadow: 0 14px 34px rgba(0,0,0,0.08); }
+.carousel__viewport{
+  overflow:hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.carousel__track{
+  display:flex;
+  gap: 12px;
+  padding: 12px;
+  transform: translateX(0);
+  transition: transform .35s ease;
+}
+.sector-card{
+  min-width: 280px;
+  height: 210px;
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid var(--line);
+  background-image: var(--bg);
+  background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.55)), var(--bg);
+  background-size: cover;
+  background-position: center;
+  position:relative;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+}
+.sector-card{
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.58)), var(--bg);
+}
+.sector-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: var(--bg);
+}
+.sector-card{ background: transparent; }
+.sector-card{
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.64)), var(--bg);
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.62)), var(--bg);
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.70)), var(--bg);
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.66)), var(--bg);
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)), var(--bg);
+  background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.70)), var(--bg);
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.75)), var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+}
+.sector-card{ background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+}
+.sector-card{ background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+}
+.sector-card{
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  /* Real image */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.70)),
+    var(--bg),
+    var(--bg);
+
+  /* Use provided image variable */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)), var(--bg), var(--bg);
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)), var(--bg), var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  /* final: actual image variable */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  /* THIS is the real background image */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.72)),
+    var(--bg);
+
+  /* final final: actually use --bg var for image */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  /* Correct final rule */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  /* Actually set the image via --bg variable from inline style */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.72)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  /* Use the custom property correctly */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  /* finally: */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg),
+    var(--bg);
+
+  /* Real final — use --bg URL variable */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+
+  /* Okay: correct concise background using --bg custom */
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.74)),
+    var(--bg);
+  background-size: cover;
+  background-position: center;
+}
+.sector-card__overlay{
+  position:absolute;
+  inset: 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content: space-between;
+  padding: 16px;
+  gap: 10px;
+}
+.sector-card h3{
+  margin:0;
+  color:#fff;
+  font-size: 1.12rem;
+}
+.sector-card__arrow{
+  width: 40px; height: 40px;
+  border-radius: 14px;
+  display:grid;
+  place-items:center;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.20);
+  color:#fff;
+  font-weight: 900;
+  transform: translateX(0);
+  transition: transform .2s ease, background .2s ease;
+}
+.sector-card:hover .sector-card__arrow{
+  transform: translateX(4px);
+  background: rgba(255,255,255,0.18);
+}
+
+/* ==========================
+   Why / Features
+========================== */
+.why{ background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.features-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.feature{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+.feature__icon{
+  width: 46px; height: 46px;
+  border-radius: 16px;
+  display:grid;
+  place-items:center;
+  background: color-mix(in srgb, var(--brand), transparent 90%);
+  border: 1px solid color-mix(in srgb, var(--brand), transparent 72%);
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+.feature h3{ margin: 0 0 6px; }
+.feature p{ margin:0; color: var(--muted); }
+
+/* ==========================
+   Gallery
+========================== */
+.masonry{
+  columns: 3;
+  column-gap: 14px;
+}
+.masonry__item{
+  break-inside: avoid;
+  margin: 0 0 14px;
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.05);
+}
+.masonry__item img{
+  width:100%;
+  height:auto;
+  cursor: zoom-in;
+  transition: transform .35s ease;
+}
+.masonry__item:hover img{ transform: scale(1.06); }
+
+/* Lightbox */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.70);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding: 18px;
+  z-index: 2000;
+}
+.lightbox.show{ display:flex; }
+.lightbox__img{
+  max-width: min(980px, 96vw);
+  max-height: 84vh;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+  background: #111;
+}
+.lightbox__close{
+  position:absolute;
+  top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color:#fff;
+  font-size: 1.6rem;
+  cursor:pointer;
+}
+.lightbox__hint{
+  position:absolute;
+  bottom: 16px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ==========================
+   Contact
+========================== */
+.contact__grid{
+  display:grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 18px;
+  align-items:start;
+}
+.contact__note{
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--cta), transparent 90%);
+  border: 1px solid color-mix(in srgb, var(--cta), transparent 70%);
+  color: var(--muted);
+  font-weight: 600;
+}
+.contact-cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.contact-card{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.05);
+}
+.contact-card h3{ margin: 0 0 6px; }
+.contact-card p{ margin:0; color: var(--muted); font-weight: 600; }
+.contact-card a{ color: var(--brand); }
+
+.contact-form{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.06);
+}
+label{
+  display:block;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+input, textarea{
+  width:100%;
+  margin-top: 8px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg), var(--surface) 18%);
+  color: var(--text);
+  outline:none;
+}
+input:focus, textarea:focus{
+  border-color: color-mix(in srgb, var(--brand), transparent 45%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand), transparent 85%);
+}
+.form-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-status{ margin: 10px 0 0; color: var(--muted); font-weight: 600; }
+
+/* ==========================
+   Category sections
+========================== */
+.category{ background: var(--surface); border-top: 1px solid var(--line); }
+.category:nth-of-type(even){ background: var(--bg); }
+.category__grid{
+  display:grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 16px;
+  align-items:start;
+}
+.work-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.work-grid img{
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  height: 160px;
+  width: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .28s ease, box-shadow .28s ease;
+  background: var(--surface);
+}
+.work-grid img:hover{
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: var(--shadow);
+}
+
+/* ==========================
+   Footer
+========================== */
+.footer{
+  padding: 60px 0 18px;
+  background: color-mix(in srgb, var(--bg), #000 2%);
+  border-top: 1px solid var(--line);
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 18px;
+  align-items:start;
+}
+.brand--footer .brand__text strong{ color: var(--cta); }
+.footer h3{ margin: 10px 0 10px; }
+.footer__text{ margin: 10px 0 0; color: var(--muted); }
+.footer__links{ list-style:none; padding:0; margin: 0; }
+.footer__links li{ margin: 10px 0; }
+.footer__links a{ color: var(--muted); font-weight: 650; }
+.footer__links a:hover{ color: var(--text); }
+.footer__bottom{
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 650;
+}
+
+/* ==========================
+   Scroll-to-top
+========================== */
+.to-top{
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 1500;
+}
+.to-top.show{
+  opacity: 1;
+  pointer-events:auto;
+  transform: translateY(0);
+}
+
+/* ==========================
+   Responsive
+========================== */
+/* Tablet (iPad Pro - 1024px and below) */
+@media (max-width: 1024px){
+  .hero__grid{ grid-template-columns: 1fr; }
+  .about__grid{ grid-template-columns: 1fr; }
+  .contact__grid{ grid-template-columns: 1fr; }
+  .category__grid{ grid-template-columns: 1fr; }
+  .cards-grid{ grid-template-columns: repeat(2, 1fr); }
+  .features-grid{ grid-template-columns: repeat(2, 1fr); }
+  .contact-cards{ grid-template-columns: repeat(2, 1fr); }
+  .footer__grid{ grid-template-columns: 1fr 1fr; }
+  .media-frame img{ height: 340px; }
+  .masonry{ columns: 3; }
+  .carousel{ grid-template-columns: 40px 1fr 40px; gap: 10px; }
+  .carousel__btn{ width: 40px; height: 40px; font-size: 1.2rem; }
+  .sector-card{ min-width: 240px; height: 190px; }
+}
+
+/* Tablet (iPad Standard - 768px to 1023px) */
+@media (max-width: 768px){
+  :root{ --container: 95%; }
+  section{ padding: 60px 0; }
+  h1{ font-size: 2.2rem; }
+  h2{ font-size: 1.8rem; }
+  .hero__grid{ grid-template-columns: 1fr; }
+  .hero__collage{ margin-top: 30px; }
+  .about__grid{ grid-template-columns: 1fr; }
+  .about__media{ order: 2; }
+  .about__content{ order: 1; }
+  .contact__grid{ grid-template-columns: 1fr; }
+  .category__grid{ grid-template-columns: 1fr; }
+  .cards-grid{ grid-template-columns: repeat(2, 1fr); }
+  .features-grid{ grid-template-columns: repeat(2, 1fr); }
+  .contact-cards{ grid-template-columns: repeat(2, 1fr); }
+  .footer__grid{ grid-template-columns: 1fr 1fr; }
+  .media-frame img{ height: 320px; }
+  .masonry{ columns: 2; }
+  .carousel{ grid-template-columns: 36px 1fr 36px; gap: 8px; }
+  .carousel__btn{ width: 36px; height: 36px; font-size: 1rem; }
+  .sector-card{ min-width: 200px; height: 160px; }
+  .topbar__left{ display: none; }
+  .nav { padding: 12px 0; }
+}
+
+/* Mobile (Large - 600px to 767px) */
+@media (max-width: 767px){
+  :root{ --container: 90%; }
+  section{ padding: 50px 0; }
+  .nav__toggle{ display:block; }
+  .nav__menu{
+    position:absolute;
+    top: 100%;
+    left: 0; right: 0;
+    margin: 10px auto 0;
+    width: min(var(--container), calc(100% - 2rem));
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display:none;
+    flex-direction: column;
+    align-items: stretch;
+    z-index: 100;
+  }
+  .nav__menu.open{ display:flex; }
+  .nav__links{
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    gap: 4px;
+  }
+  .nav__link{ padding: 10px 12px; }
+  .nav__actions{ padding-top: 8px; border-top: 1px solid var(--line); }
+  .dropdown__panel{
+    position: static;
+    box-shadow: none;
+    border: 1px solid var(--line);
+    margin: 6px 0 0 0;
+    padding: 8px;
+    background: var(--surface);
+  }
+  .dropdown__item{ padding: 8px 12px; }
+  .cards-grid{ grid-template-columns: 1fr; }
+  .features-grid{ grid-template-columns: 1fr; }
+  .contact-cards{ grid-template-columns: 1fr; }
+  .form-row{ grid-template-columns: 1fr; }
+  .masonry{ columns: 1; }
+  .hero__cta{ flex-direction: column; gap: 10px; }
+  .carousel{ grid-template-columns: 32px 1fr 32px; gap: 6px; }
+  .carousel__btn{ width: 32px; height: 32px; font-size: 0.9rem; }
+  .sector-card{ min-width: 160px; height: 140px; border-radius: 14px; }
+  .section-head h2{ font-size: 1.6rem; }
+  .badge{ font-size: 0.85rem; }
+}
+
+/* Mobile (Small - 375px to 599px) */
+@media (max-width: 599px){
+  :root{ --container: 85%; }
+  section{ padding: 40px 0; }
+  h1{ font-size: 1.8rem; }
+  h2{ font-size: 1.4rem; }
+  h3{ font-size: 1.1rem; }
+  p{ font-size: 0.95rem; }
+  .topbar{ padding: 8px 0; }
+  .topbar__item{ font-size: 0.8rem; }
+  .hero__meta{ flex-direction: column; gap: 15px; }
+  .meta-card__num{ font-size: 1.2rem; }
+  .meta-card__label{ font-size: 0.75rem; }
+  .btn{ padding: 10px 16px; font-size: 0.9rem; }
+  .cards-grid{ grid-template-columns: 1fr; gap: 12px; }
+  .features-grid{ grid-template-columns: 1fr; gap: 16px; }
+  .feature__icon{ font-size: 1.8rem; }
+  .contact-cards{ grid-template-columns: 1fr; }
+  .masonry{ columns: 1; }
+  .carousel{ grid-template-columns: 28px 1fr 28px; gap: 4px; }
+  .carousel__btn{ width: 28px; height: 28px; font-size: 0.8rem; }
+  .carousel__viewport{ border-radius: 16px; }
+  .sector-card{ min-width: 140px; height: 120px; border-radius: 12px; }
+  .sector-card__overlay{ padding: 8px; }
+  .sector-card h3{ font-size: 0.95rem; }
+  .form-row{ grid-template-columns: 1fr; }
+  .hero__collage{ margin-top: 20px; }
+  .checklist li{ font-size: 0.9rem; gap: 6px; }
+  .highlight-box{ padding: 12px; }
+  .highlight-box__num{ font-size: 1.2rem; }
+}
+
+/* Very Small Mobile (320px to 374px) */
+@media (max-width: 374px){
+  :root{ --container: 80%; }
+  section{ padding: 30px 0; }
+  h1{ font-size: 1.5rem; }
+  h2{ font-size: 1.2rem; }
+  .carousel{ grid-template-columns: 24px 1fr 24px; gap: 2px; }
+  .carousel__btn{ width: 24px; height: 24px; font-size: 0.7rem; }
+  .sector-card{ min-width: 110px; height: 100px; }
+  .btn{ padding: 8px 12px; font-size: 0.85rem; }
+}

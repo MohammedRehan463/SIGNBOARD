@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://wa.me; frame-ancestors 'none'; upgrade-insecure-requests;" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0b5bd3" />
+
+  <title>YourBrand Advertising | LED Sign Boards, Glow Signs & Custom Signage</title>
+  <meta name="description" content="YourBrand Advertising is a professional sign board manufacturing & advertising company. LED sign boards, glow sign boards, ACP 3D LED boards, channel letters, shop signage & outdoor branding." />
+  <meta name="keywords" content="LED sign board manufacturer, glow sign board, ACP 3D LED, channel letters, shop signage, outdoor branding, signage company" />
+  <meta name="theme-color" content="#0b5bd3" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top utility bar (optional feel) -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <span class="topbar__item">
+          <span class="dot"></span> Pan-India Signage Manufacturing & Installation
+        </span>
+      </div>
+      <div class="topbar__right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true"></span>
+          <span class="icon-moon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="YourBrand Advertising Home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">YourBrand <strong>Advertising</strong></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__menu" id="navMenu">
+        <ul class="nav__links">
+          <li><a href="#home" class="nav__link">Home</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+
+          <li class="dropdown">
+            <button class="dropdown__btn nav__link" id="servicesDropdownBtn" aria-expanded="false">
+              Products & Services
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown__panel" id="servicesDropdown" role="menu" aria-label="Products & Services submenu">
+              <a href="#products" class="dropdown__item" role="menuitem">All Products</a>
+              <a href="#cat-led" class="dropdown__item" role="menuitem">LED Sign Boards</a>
+              <a href="#cat-glow" class="dropdown__item" role="menuitem">Glow Sign Boards</a>
+              <a href="#cat-acp" class="dropdown__item" role="menuitem">ACP 3D LED Boards</a>
+              <a href="#cat-channel" class="dropdown__item" role="menuitem">3D Aluminium Channel Letters</a>
+              <a href="#cat-shop" class="dropdown__item" role="menuitem">Shop Signage</a>
+              <a href="#cat-outdoor" class="dropdown__item" role="menuitem">Outdoor Branding</a>
+            </div>
+          </li>
+
+          <li><a href="#gallery" class="nav__link">Gallery</a></li>
+          <li><a href="#clients" class="nav__link">Clients</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a class="btn btn--call" href="tel:+911234567890" aria-label="Call now +91 12345 67890">
+            Call Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="badge">Welcome to <span class="badge__strong">YourBrand Advertising</span></div>
+
+          <h1>Your Brand Deserves to Shine</h1>
+
+          <p class="lead">
+            We manufacture premium signboards and deliver end-to-end advertising solutions —
+            <strong>LED boards</strong>, <strong>glow sign boards</strong>, <strong>acrylic signage</strong>,
+            and <strong>custom builds</strong> that elevate visibility and trust.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://wa.me/911234567890" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
+            <a class="btn btn--ghost" href="#products">View Services</a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-card">
+              <div class="meta-card__num">10+</div>
+              <div class="meta-card__label">Years Experience</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-card__num">Pan-India</div>
+              <div class="meta-card__label">Service Network</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-card__num">Custom</div>
+              <div class="meta-card__label">Design & Fabrication</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collage -->
+        <div class="hero__collage" aria-label="Signboard work collage">
+          <a class="collage-card" href="#gallery" style="--i:1">
+            <img src="assets/images/Cartier Sign.jpg" alt="LED signboard installation" loading="lazy">
+          </a>
+          <a class="collage-card" href="#gallery" style="--i:2">
+            <img src="assets/images/charlemagne-to-szentendre-1018324_1920.jpg" alt="Glow signage on storefront" loading="lazy">
+          </a>
+          <a class="collage-card" href="#gallery" style="--i:3">
+            <img src="assets/images/gregreese-elvis-presley-3246019_1920.jpg" alt="ACP 3D board mockup" loading="lazy">
+          </a>
+          <a class="collage-card" href="#gallery" style="--i:4">
+            <img src="assets/images/tanteloe-signboard-953736_1920.jpg" alt="Channel letters signage" loading="lazy">
+          </a>
+          <a class="collage-card" href="#gallery" style="--i:5">
+            <img src="assets/images/tommy-van-kessel-p1yfd23BVxI-unsplash.jpg" alt="Outdoor hoarding branding" loading="lazy">
+          </a>
+          <a class="collage-card" href="#gallery" style="--i:6">
+            <img src="assets/images/yerin-seo-tY9y3I2L3vI-unsplash.jpg" alt="Retail branding signage" loading="lazy">
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- Client Logos Strip -->
+    <section class="clients-strip" id="clients" aria-label="Trusted by leading brands">
+      <div class="container">
+        <div class="section-head section-head--tight">
+          <h2>Trusted by Leading Brands</h2>
+          <p>Consistent quality, reliable installation, and clean finishing across industries.</p>
+        </div>
+
+        <div class="logos-marquee" aria-label="Client logos">
+          <div class="logos-track">
+            <div class="logo-pill">BrandOne</div>
+            <div class="logo-pill">NovaMart</div>
+            <div class="logo-pill">CityCafe</div>
+            <div class="logo-pill">MedCare+</div>
+            <div class="logo-pill">UrbanRetail</div>
+            <div class="logo-pill">Skyline</div>
+            <div class="logo-pill">BrandOne</div>
+            <div class="logo-pill">NovaMart</div>
+            <div class="logo-pill">CityCafe</div>
+            <div class="logo-pill">MedCare+</div>
+            <div class="logo-pill">UrbanRetail</div>
+            <div class="logo-pill">Skyline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Experience -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <div class="media-frame">
+            <img src="assets/images/pexels-timmossholder-891393.jpg" alt="Signboard fabrication work" loading="lazy">
+          </div>
+        </div>
+
+        <div class="about__content">
+          <div class="kicker">About Us</div>
+          <h2>Manufacturing Expertise + Creative Advertising Execution</h2>
+
+          <p>
+            We combine industrial-grade manufacturing with design-led thinking to deliver
+            signage that looks premium in daylight and pops at night. From single outlets
+            to multi-location rollouts, our processes are built for quality and scale.
+          </p>
+
+          <div class="highlight-box">
+            <div class="highlight-box__num">10+</div>
+            <div class="highlight-box__text">
+              <strong>Years of Experience</strong>
+              <span>Trusted craftsmanship, modern tooling, and reliable timelines.</span>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Pan-India presence for manufacturing & installation</li>
+            <li>Quality materials, clean wiring, durable finishes</li>
+            <li>Custom sizing, fonts, illumination, and brand color matching</li>
+          </ul>
+
+          <div class="about__actions">
+            <a class="btn btn--primary" href="#contact">Request a Quote</a>
+            <a class="btn btn--ghost" href="#gallery">View Our Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Services -->
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Products & Services</div>
+          <h2>Best LED Sign Board Manufacturers</h2>
+          <p>
+            Choose from our most requested signboard categories. Click “Learn More →” to jump
+            to category details and sample work.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card">
+            <img src="assets/images/Led-Signage-Boards.jpg" alt="LED sign boards" loading="lazy">
+            <div class="service-card__body">
+              <h3>LED Sign Boards</h3>
+              <p>High visibility LED signage for shops, showrooms, and commercial buildings.</p>
+              <a class="service-card__link" href="#cat-led">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/images/download.jpg" alt="Glow sign boards" loading="lazy">
+            <div class="service-card__body">
+              <h3>Glow Sign Boards</h3>
+              <p>Even illumination and crisp branding for premium storefront presence.</p>
+              <a class="service-card__link" href="#cat-glow">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/images/3D-LED-acrylic-frontlit-450x450-1.webp" alt="ACP 3D LED boards" loading="lazy">
+            <div class="service-card__body">
+              <h3>ACP 3D LED Boards</h3>
+              <p>Modern ACP cladding look with dimensional depth and LED lighting.</p>
+              <a class="service-card__link" href="#cat-acp">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/images/pexels-timmossholder-891393.jpg" alt="3D aluminium channel letters" loading="lazy">
+            <div class="service-card__body">
+              <h3>3D Aluminium Channel Letters</h3>
+              <p>Premium 3D lettering with durable aluminium bodies and clean finish.</p>
+              <a class="service-card__link" href="#cat-channel">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/images/tommy-van-kessel-p1yfd23BVxI-unsplash.jpg" alt="Shop signage" loading="lazy">
+            <div class="service-card__body">
+              <h3>Shop Signage</h3>
+              <p>Complete front elevation signage solutions for retail, cafes, and clinics.</p>
+              <a class="service-card__link" href="#cat-shop">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="assets/images/jay-openiano-IH7uXZXUYZA-unsplash.jpg" alt="Outdoor branding" loading="lazy">
+            <div class="service-card__body">
+              <h3>Outdoor Branding</h3>
+              <p>Hoardings, poles, wall branding and visibility campaigns at scale.</p>
+              <a class="service-card__link" href="#cat-outdoor">Learn More →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialized Sectors Carousel -->
+    <section class="sectors" id="sectors">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Specialized Sectors</div>
+          <h2>Signage Solutions for Every Industry</h2>
+          <p>Scroll or use arrows to explore sector-specific signage capabilities.</p>
+        </div>
+
+        <div class="carousel" aria-label="Specialized sectors carousel">
+          <button class="carousel__btn" id="prevSector" aria-label="Previous sector">
+            ‹
+          </button>
+
+          <div class="carousel__viewport" id="sectorViewport">
+            <div class="carousel__track" id="sectorTrack">
+              <a class="sector-card" href="#contact" style="--bg:url('assets/images/pexels-timmossholder-891393.jpg')">
+                <div class="sector-card__overlay">
+                  <h3>Architectural Signages</h3>
+                  <span class="sector-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="sector-card" href="#contact" style="--bg:url('assets/images/tanteloe-signboard-953736_1920.jpg')">
+                <div class="sector-card__overlay">
+                  <h3>Sky Signages</h3>
+                  <span class="sector-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="sector-card" href="#contact" style="--bg:url('assets/images/Led-Signage-Boards.jpg')">
+                <div class="sector-card__overlay">
+                  <h3>Modular Signages</h3>
+                  <span class="sector-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="sector-card" href="#contact" style="--bg:url('assets/images/Cartier Sign.jpg')">
+                <div class="sector-card__overlay">
+                  <h3>Hospital Signage</h3>
+                  <span class="sector-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="sector-card" href="#contact" style="--bg:url('assets/images/yerin-seo-tY9y3I2L3vI-unsplash.jpg')">
+                <div class="sector-card__overlay">
+                  <h3>Retail Branding</h3>
+                  <span class="sector-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button class="carousel__btn" id="nextSector" aria-label="Next sector">
+            ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Why Choose Us</div>
+          <h2>Quality You Can See. Reliability You Can Trust.</h2>
+          <p>Simple process, clean execution, and signage built to last.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🛠</div>
+            <h3>Expert Craftsmanship</h3>
+            <p>Precise fabrication, finishing, and installation with attention to details.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">⚡</div>
+            <h3>Cutting-Edge Technology</h3>
+            <p>Modern lighting, durable wiring, and efficient power configurations.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🎨</div>
+            <h3>Custom Designs</h3>
+            <p>Brand-focused typography, color matching, and scalable design systems.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🧱</div>
+            <h3>Durable Materials</h3>
+            <p>ACP, acrylic, aluminium and weather-safe components for long life.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">⏱</div>
+            <h3>Timely Delivery</h3>
+            <p>Clear schedules, consistent updates, and installation readiness.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">✅</div>
+            <h3>End-to-End Support</h3>
+            <p>Design → manufacturing → installation → maintenance guidance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Gallery</div>
+          <h2>Recent Work & Installations</h2>
+          <p>Click any image to preview in a lightbox.</p>
+        </div>
+
+        <div class="masonry" id="masonryGrid" aria-label="Project gallery">
+          <figure class="masonry__item">
+            <img src="assets/images/Cartier Sign.jpg" alt="Project gallery image 1" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/download.jpg" alt="Project gallery image 2" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/pexels-timmossholder-891393.jpg" alt="Project gallery image 3" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/yerin-seo-tY9y3I2L3vI-unsplash.jpg" alt="Project gallery image 4" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/tanteloe-signboard-953736_1920.jpg" alt="Project gallery image 5" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/Led-Signage-Boards.jpg" alt="Project gallery image 6" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/Led-Signage-Boards.jpg" alt="Project gallery image 7" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/Led-Signage-Boards.jpg" alt="Project gallery image 8" loading="lazy" data-lightbox>
+          </figure>
+          <figure class="masonry__item">
+            <img src="assets/images/download.jpg" alt="Project gallery image 9" loading="lazy" data-lightbox>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close preview">×</button>
+        <img class="lightbox__img" id="lightboxImg" alt="Expanded preview" />
+        <div class="lightbox__hint">Press ESC to close</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__left">
+          <div class="kicker">Contact</div>
+          <h2>Get in Touch</h2>
+          <p>
+            Share your requirements — size, location, brand references, and timeline.
+            We’ll suggest the best signage type and a clean estimate.
+          </p>
+
+          <div class="contact__note">
+            <strong>Tip:</strong> For faster quotes, include installation city + frontage width.
+          </div>
+        </div>
+
+        <div class="contact__right">
+          <div class="contact-cards">
+            <article class="contact-card">
+              <h3>Phone</h3>
+              <p>
+                <a href="tel:+911234567890">+91 12345 67890</a><br />
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </p>
+            </article>
+
+            <article class="contact-card">
+              <h3>Email</h3>
+              <p>
+                <a href="mailto:sales@yourbrand.com">sales@yourbrand.com</a><br />
+                <a href="mailto:info@yourbrand.com">info@yourbrand.com</a>
+              </p>
+            </article>
+
+            <article class="contact-card">
+              <h3>Office Address</h3>
+              <p>
+                YourBrand Advertising, Industrial Area,<br />
+                City, State, India — 000000
+              </p>
+            </article>
+          </div>
+
+          <!-- <form class="contact-form" id="contactForm" autocomplete="on">
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" placeholder="+91…" required />
+              </label>
+            </div>
+
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@company.com" />
+            </label>
+
+            <label>
+              Requirement
+              <textarea name="message" rows="4" placeholder="Tell us what you need: LED / Glow / ACP / Channel letters, size, city, timeline…" required></textarea>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Send Request</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Sections (Learn More anchors) -->
+    <section class="category" id="cat-led">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>LED Sign Boards</h2>
+          <p>Ideal for storefronts, showrooms, and high-visibility locations.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>What you get</h3>
+            <ul class="checklist">
+              <li>High brightness with clear readability</li>
+              <li>Weather-resistant build options</li>
+              <li>Custom sizes, fonts, and illumination</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Get LED Quote</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-led-1.jpg" alt="LED work sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-led-2.jpg" alt="LED work sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-led-3.jpg" alt="LED work sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-led-4.jpg" alt="LED work sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="cat-glow">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>Glow Sign Boards</h2>
+          <p>Premium glow signage with uniform lighting and brand-perfect finish.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>Best for</h3>
+            <ul class="checklist">
+              <li>Retail storefront branding</li>
+              <li>Clinics, restaurants, franchise outlets</li>
+              <li>Day + night premium visibility</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Get Glow Sign Quote</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-glow-1.jpg" alt="Glow work sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-glow-2.jpg" alt="Glow work sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-glow-3.jpg" alt="Glow work sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-glow-4.jpg" alt="Glow work sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="cat-acp">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>ACP 3D LED Boards</h2>
+          <p>Contemporary ACP look with depth + LED illumination for a premium facade.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>Highlights</h3>
+            <ul class="checklist">
+              <li>Modern front elevation design</li>
+              <li>Clean edges and strong structure</li>
+              <li>Excellent for franchises and showrooms</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Get ACP Quote</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-acp-1.jpg" alt="ACP work sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-acp-2.jpg" alt="ACP work sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-acp-3.jpg" alt="ACP work sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-acp-4.jpg" alt="ACP work sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="cat-channel">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>3D Aluminium Channel Letters</h2>
+          <p>Premium 3D letters engineered for durability and clean illumination.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>Great choice for</h3>
+            <ul class="checklist">
+              <li>Brand logos & premium lettering</li>
+              <li>Indoor & outdoor installations</li>
+              <li>Long-term durability</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Get Channel Letter Quote</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-channel-1.jpg" alt="Channel work sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-channel-2.jpg" alt="Channel work sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-channel-3.jpg" alt="Channel work sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-channel-4.jpg" alt="Channel work sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="cat-shop">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>Shop Signage</h2>
+          <p>Complete storefront signage packages built for conversions and trust.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>Includes</h3>
+            <ul class="checklist">
+              <li>Front elevation design suggestions</li>
+              <li>Board + letters + lighting options</li>
+              <li>Installation-ready planning</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Get Shop Signage Quote</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-shop-1.jpg" alt="Shop signage sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-shop-2.jpg" alt="Shop signage sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-shop-3.jpg" alt="Shop signage sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-shop-4.jpg" alt="Shop signage sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="cat-outdoor">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Category</div>
+          <h2>Outdoor Branding</h2>
+          <p>Large-format outdoor visibility for high traffic areas and campaigns.</p>
+        </div>
+
+        <div class="category__grid">
+          <div class="category__info">
+            <h3>Works well for</h3>
+            <ul class="checklist">
+              <li>Hoardings and wall branding</li>
+              <li>Pole kiosks and directional signage</li>
+              <li>Project rollouts across multiple locations</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Plan Outdoor Campaign</a>
+          </div>
+          <div class="category__work">
+            <div class="work-grid">
+              <img src="assets/images/work-outdoor-1.jpg" alt="Outdoor branding sample 1" loading="lazy" data-lightbox>
+              <img src="assets/images/work-outdoor-2.jpg" alt="Outdoor branding sample 2" loading="lazy" data-lightbox>
+              <img src="assets/images/work-outdoor-3.jpg" alt="Outdoor branding sample 3" loading="lazy" data-lightbox>
+              <img src="assets/images/work-outdoor-4.jpg" alt="Outdoor branding sample 4" loading="lazy" data-lightbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <div class="brand brand--footer">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">YourBrand <strong>Advertising</strong></span>
+        </div>
+        <p class="footer__text">
+          Professional signboard manufacturing and advertising services delivering
+          premium visibility for brands across India.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Quick Links</h3>
+        <ul class="footer__links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Services</h3>
+        <ul class="footer__links">
+          <li><a href="#cat-led">LED Sign Boards</a></li>
+          <li><a href="#cat-glow">Glow Sign Boards</a></li>
+          <li><a href="#cat-acp">ACP 3D LED Boards</a></li>
+          <li><a href="#cat-channel">Channel Letters</a></li>
+          <li><a href="#cat-outdoor">Outdoor Branding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul class="footer__links">
+          <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+          <li><a href="mailto:sales@yourbrand.com">sales@yourbrand.com</a></li>
+          <li><a href="#contact">Industrial Area, City, India</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> YourBrand Advertising. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="to-top" id="toTop" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
